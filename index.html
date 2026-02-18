@@ -368,24 +368,24 @@ footer p { font-size:0.72rem; color:rgba(255,255,255,.3); }
       <div class="reveal">
         <p>I'm actively looking for my first data analyst role. If you have an opportunity or just want to chat — I'd love to hear from you.</p>
         <div class="contact-links">
-          <a href="mailto:mariselvanmuthumani@gmail.com">✉ mariselvanmuthumani@gmail.com</a>
+          <a href="/cdn-cgi/l/email-protection#355854475c46505943545b5840415d4058545b5c755258545c591b565a58">✉ <span class="__cf_email__" data-cfemail="7e131f0c170d1b12081f10130b0a160b131f10173e19131f1712501d1113">[email&#160;protected]</span></a>
           <a href="tel:+916385801226">✆ +91 63858 01226</a>
           <a href="https://www.linkedin.com/in/mari-selvan-23b2101ba" target="_blank">in LinkedIn — mari-selvan-23b2101ba</a>
           <a href="#">📍 Theni, Tamil Nadu</a>
         </div>
       </div>
-      <form class="cform reveal" onsubmit="handleSubmit(event)">
+      <form class="cform reveal" action="https://formspree.io/f/xnjbzpnq" method="POST">
         <div class="cfield">
           <label>Your Name</label>
-          <input type="text" placeholder="Jane Smith" />
+          <input type="text" name="name" placeholder="Jane Smith" required />
         </div>
         <div class="cfield">
           <label>Email</label>
-          <input type="email" placeholder="jane@company.com" />
+          <input type="email" name="email" placeholder="jane@company.com" required />
         </div>
         <div class="cfield">
           <label>Message</label>
-          <textarea placeholder="Tell me about the opportunity..."></textarea>
+          <textarea name="message" placeholder="Tell me about the opportunity..." required></textarea>
         </div>
         <div class="cform-foot">
           <button type="submit" class="btn-sage">Send Message</button>
@@ -405,7 +405,7 @@ footer p { font-size:0.72rem; color:rgba(255,255,255,.3); }
   </div>
 </footer>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
   const obs = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
@@ -421,11 +421,24 @@ footer p { font-size:0.72rem; color:rgba(255,255,255,.3); }
 
   function handleSubmit(e) {
     e.preventDefault();
-    const btn = e.target.querySelector('button');
-    btn.textContent = 'Sent ✓';
-    btn.style.background = '#4a7a50';
-    setTimeout(() => { btn.textContent = 'Send Message'; btn.style.background = ''; }, 3000);
+    const form = e.target;
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(res => {
+      if (res.ok) {
+        alert('Thank you! Your message has been sent.');
+        form.reset();
+      } else {
+        alert('Oops! There was a problem. Please try again.');
+      }
+    }).catch(() => {
+      alert('Oops! There was a problem. Please try again.');
+    });
   }
+
+  document.querySelector('.cform').addEventListener('submit', handleSubmit);
 </script>
 </body>
 </html>
